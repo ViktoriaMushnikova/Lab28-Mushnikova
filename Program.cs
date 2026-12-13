@@ -160,6 +160,9 @@ Console.WriteLine($"Исходный массив после сортирово�
 PrintSearchResult("Линейный поиск в исходном массиве", indexOriginal);
 PrintSearchResult("Линейный поиск в отсортированном массиве", indexSortedLinear);
 PrintSearchResult("Двоичный поиск в отсортированном массиве", indexSortedBinary);
+int[] descendingSorted = CopyArray(numbers);
+BubbleSortDescending(descendingSorted);
+Console.WriteLine($"Сортировка по убыванию: [{string.Join(" ", descendingSorted)}]");
 int ReadIntInRange(string prompt, int min, int max)
 {
     while (true)
@@ -265,6 +268,27 @@ void SelectionSort(int[] numbers)
         int temp = numbers[i];
         numbers[i] = numbers[minIndex];
         numbers[minIndex] = temp;
+    }
+}
+void BubbleSortDescending(int[] numbers)
+{
+    for (int pass = 0; pass < numbers.Length - 1; pass++)
+    {
+        bool swapped = false;
+        for (int i = 0; i < numbers.Length - 1 - pass; i++)
+        {
+            if (numbers[i] < numbers[i + 1])
+            {
+                int temp = numbers[i];
+                numbers[i] = numbers[i + 1];
+                numbers[i + 1] = temp;
+                swapped = true;
+            }
+        }
+        if (!swapped)
+        {
+            break;
+        }
     }
 }
 
